@@ -1,0 +1,24 @@
+<form method="post" enctype="multipart/form-data">
+
+ <label for="CourseName">Course Name</label>
+ <input type="text" id="CourseName" name="CourseName" value="<?php echo \htmlentities($CourseName??'', ENT_QUOTES, 'UTF-8', false); ?>">
+
+ <label for="Image">Image (JPG, PNG or WEBP, maximum 2 MB)</label>
+ <input type="file" id="Image" name="Image" accept="image/jpeg,image/png,image/webp">
+
+ <label for="Description">Description</label>
+ <input type="text" id="Description" name="Description" value="<?php echo \htmlentities($Description??'', ENT_QUOTES, 'UTF-8', false); ?>">
+
+ <label for="CourseLevel">Course Level</label>
+ <select name="CourseLevel" id="CourseLevel" required>
+ <option value="">Select Course Level</option>
+ <option value="Easy" <?php echo \htmlentities(($_POST['CourseLevel'] ?? '') === 'Easy' ? 'selected' : ''??'', ENT_QUOTES, 'UTF-8', false); ?>>Easy</option>
+ <option value="Medium" <?php echo \htmlentities(($_POST['CourseLevel'] ?? '') === 'Medium' ? 'selected' : ''??'', ENT_QUOTES, 'UTF-8', false); ?>>Medium</option>
+ <option value="Hard" <?php echo \htmlentities(($_POST['CourseLevel'] ?? '') === 'Hard' ? 'selected' : ''??'', ENT_QUOTES, 'UTF-8', false); ?>>Hard</option>
+ </select>
+
+ <label for="CourseLength">Course Length</label>
+ <input type="text" id="CourseLength" name="CourseLength" value="<?php echo \htmlentities($CourseLength??'', ENT_QUOTES, 'UTF-8', false); ?>">
+ 
+ <button type="submit">Add</button>
+</form>

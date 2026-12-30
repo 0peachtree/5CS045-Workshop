@@ -1,0 +1,15 @@
+<article class="card-body">
+	<?php if(!empty($row['Image'])): ?>
+ <img src="uploads/<?php echo \htmlentities($row['Image']??'', ENT_QUOTES, 'UTF-8', false); ?>" alt="<?php echo \htmlentities($row['AltImage'] ?? ''??'', ENT_QUOTES, 'UTF-8', false); ?>">
+	<?php endif; ?>
+	<p><?php echo \htmlentities($row["CourseName"]??'', ENT_QUOTES, 'UTF-8', false); ?></p>
+	<p><?php echo \htmlentities($row['Description'] ?? ''??'', ENT_QUOTES, 'UTF-8', false); ?></p>
+	<?php if($username): ?>
+	<a href="edit.php?CourseID=<?php echo \htmlentities($row['CourseID']??'', ENT_QUOTES, 'UTF-8', false); ?>">Edit</a>
+
+	<a href="delete.php?CourseID=<?php echo \htmlentities($row['CourseID']??'', ENT_QUOTES, 'UTF-8', false); ?>">Delete</a>
+	<?php endif; ?>
+
+	<a href="class.php" class="card-link">Enter Course</a>
+</article>
+

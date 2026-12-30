@@ -1,0 +1,21 @@
+<?php $_shouldextend[1]=1; ?>
+
+<?php $this->startSection('title', 'Edit'); ?>
+
+<?php $this->startSection('content'); ?>
+
+<?php if($errors): ?>
+ <ul class="errors">
+ <?php $__currentLoopData = $errors; $this->addLoop($__currentLoopData);$this->getFirstLoop();
+ foreach($__currentLoopData as $error): $loop = $this->incrementLoopIndices();  ?>
+ <li><?php echo \htmlentities($error??'', ENT_QUOTES, 'UTF-8', false); ?></li>
+ <?php endforeach; $this->popLoop(); $loop = $this->getFirstLoop(); ?>
+ </ul>
+<?php endif; ?>
+
+<h2>Edit Course</h2>
+
+<?php echo $this->runChild('partials.form'); ?>
+
+<?php $this->stopSection(); ?>
+<?php if (isset($_shouldextend[1])) { echo $this->runChild('layout'); } ?>
